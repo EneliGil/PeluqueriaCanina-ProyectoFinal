@@ -1,0 +1,35 @@
+@model MascotaVM
+@{
+    ViewData["Title"] = "Nueva mascota";
+}
+<h2 id="titulo-crear">Nueva mascota</h2>
+
+<form method="post" asp-controller="Mascotas" asp-action="Create">
+
+    <div asp-validation-summary="ModelOnly" class="val"></div>
+
+    <label asp-for="Nombre"></label>
+    <input asp-for="Nombre" type="text" />
+    <span asp-validation-for="Nombre" class="val"></span>
+
+    <label asp-for="Raza"></label>
+    <input asp-for="Raza" type="text" />
+    <span asp-validation-for="Raza" class="val"></span>
+
+    <label asp-for="Peso"></label>
+    <input asp-for="Peso" type="text" />
+    <span asp-validation-for="Peso" class="val"></span>
+
+    <label asp-for="FechaNacimiento"></label>
+    <input asp-for="FechaNacimiento" asp-format="{0:yyyy-MM-dd}" type="text" placeholder="aaaa-mm-dd" />
+    <span asp-validation-for="FechaNacimiento" class="val"></span>
+
+    <label asp-for="DuenoID"></label>
+    <select asp-for="DuenoID" asp-items="ViewBag.Duenos">
+        <option value="">-- Seleccione --</option>
+    </select>
+    <span asp-validation-for="DuenoID" class="val"></span>
+
+    <button id="guardar" type="submit">Guardar</button>
+    <a id="cancelar" class="btn" asp-action="Index">Cancelar</a>
+</form>
